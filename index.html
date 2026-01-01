@@ -1,0 +1,2890 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAS KELAS 5C DAYAH FMA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #1abc9c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --info: #17a2b8;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(52, 152, 219, 0.8)), 
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--dark);
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        /* Login Page */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .login-box {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--glass-border);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+
+        .login-header .logo {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.2);
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #16a085;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-info {
+            background: var(--info);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.85rem;
+        }
+
+        /* Main App */
+        .app-container {
+            display: none;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 15px 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        .header-info h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .datetime {
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 8px 15px;
+            border-radius: 10px;
+        }
+
+        .user-info i {
+            color: var(--accent);
+        }
+
+        /* Navigation */
+        .nav-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 10px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--glass-border);
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-item {
+            padding: 12px 20px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 150px;
+            justify-content: center;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Content Area */
+        .content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--glass-border);
+            min-height: 500px;
+            margin-bottom: 20px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Data Santri */
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background: rgba(52, 152, 219, 0.1);
+        }
+
+        .actions {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .form-field {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        /* Dashboard */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .income .stat-icon {
+            background: var(--success);
+        }
+
+        .expense .stat-icon {
+            background: var(--danger);
+        }
+
+        .balance .stat-icon {
+            background: var(--secondary);
+        }
+
+        .santri .stat-icon {
+            background: var(--warning);
+        }
+
+        .setoran .stat-icon {
+            background: var(--info);
+        }
+
+        .stat-info h3 {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 5px;
+        }
+
+        .stat-info .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Status Setoran */
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-lunas {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: #27ae60;
+        }
+
+        .status-belum {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: #c0392b;
+        }
+
+        .status-sebagian {
+            background-color: rgba(241, 196, 15, 0.2);
+            color: #f39c12;
+        }
+
+        /* Modal Setoran */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .modal-header h3 {
+            color: var(--primary);
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--danger);
+        }
+
+        .weeks-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .week-checkbox {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .week-checkbox.checked {
+            border-color: var(--success);
+            background-color: rgba(46, 204, 113, 0.1);
+        }
+
+        .week-checkbox input {
+            display: none;
+        }
+
+        .week-label {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .week-date {
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        /* Setoran History */
+        .setoran-history {
+            margin-top: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .setoran-history h4 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Notifikasi */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 500;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.3s ease-out;
+            max-width: 400px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .notification.success {
+            background: var(--success);
+        }
+
+        .notification.info {
+            background: var(--info);
+        }
+
+        .notification.warning {
+            background: var(--warning);
+        }
+
+        .notification.danger {
+            background: var(--danger);
+        }
+
+        /* Badge Transaksi Otomatis */
+        .auto-badge {
+            background: var(--info);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            margin-left: 5px;
+        }
+
+        /* Tab Laporan */
+        .report-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .report-tab {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .report-tab:hover {
+            background: rgba(26, 188, 156, 0.2);
+        }
+
+        .report-tab.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Card Ringkasan Laporan */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .summary-card h3 {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 10px;
+        }
+
+        .summary-card .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .summary-card .subtitle {
+            font-size: 0.8rem;
+            color: #aaa;
+        }
+
+        .summary-income .value {
+            color: var(--success);
+        }
+
+        .summary-expense .value {
+            color: var(--danger);
+        }
+
+        .summary-balance .value {
+            color: var(--secondary);
+        }
+
+        .summary-santri .value {
+            color: var(--warning);
+        }
+
+        /* Search Bar */
+        .search-container {
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            position: relative;
+            max-width: 400px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 15px;
+            color: white;
+            font-size: 0.9rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+            }
+            
+            .nav-item {
+                min-width: 100%;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .weeks-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .notification {
+                left: 20px;
+                right: 20px;
+                max-width: none;
+            }
+            
+            .summary-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-box {
+                padding: 25px;
+            }
+            
+            .content {
+                padding: 15px;
+            }
+            
+            table {
+                font-size: 0.85rem;
+            }
+            
+            th, td {
+                padding: 10px 5px;
+            }
+            
+            .section-title {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .weeks-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .report-tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h1>KAS KELAS 5C DAYAH FMA</h1>
+                <p>Silakan login untuk mengakses aplikasi</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="Masukkan username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Masukkan password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+            <div id="loginError" style="color: var(--danger); margin-top: 15px; text-align: center; display: none;">
+                Username atau password salah!
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app-container" id="appContainer">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <div class="logo-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="header-info">
+                    <h1>KAS KELAS 5C DAYAH FMA</h1>
+                    <div class="datetime" id="datetime"></div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <i class="fas fa-user"></i>
+                    <span>Muliyadi</span>
+                </div>
+                <button class="btn btn-danger" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-container">
+            <div class="nav-menu">
+                <div class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-home"></i> Dashboard
+                </div>
+                <div class="nav-item" data-page="santri">
+                    <i class="fas fa-users"></i> Data Santri
+                </div>
+                <div class="nav-item" data-page="keuangan">
+                    <i class="fas fa-money-bill-wave"></i> Data Keuangan
+                </div>
+                <div class="nav-item" data-page="laporan">
+                    <i class="fas fa-chart-bar"></i> Laporan
+                </div>
+                <div class="nav-item" data-page="pengaturan">
+                    <i class="fas fa-cog"></i> Pengaturan
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Dashboard Page -->
+            <div class="page active" id="dashboard">
+                <h2 class="section-title">Dashboard Kas Kelas</h2>
+                <div class="stats-container">
+                    <div class="stat-card income">
+                        <div class="stat-icon">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Pemasukan</h3>
+                            <div class="value" id="totalIncome">Rp 0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card setoran">
+                        <div class="stat-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Setoran Santri</h3>
+                            <div class="value" id="totalSetoran">Rp 0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card expense">
+                        <div class="stat-icon">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Pengeluaran</h3>
+                            <div class="value" id="totalExpense">Rp 0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card balance">
+                        <div class="stat-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Saldo Kas</h3>
+                            <div class="value" id="currentBalance">Rp 0</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-card santri">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Jumlah Santri</h3>
+                            <div class="value" id="totalSantri">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="background: rgba(46, 204, 113, 0.1);">
+                        <div class="stat-icon" style="background: var(--success);">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Santri Lunas</h3>
+                            <div class="value" id="lunasCount">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="background: rgba(241, 196, 15, 0.1);">
+                        <div class="stat-icon" style="background: var(--warning);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Sebagian Lunas</h3>
+                            <div class="value" id="sebagianCount">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="background: rgba(231, 76, 60, 0.1);">
+                        <div class="stat-icon" style="background: var(--danger);">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Belum Lunas</h3>
+                            <div class="value" id="belumCount">0</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 class="section-title">Transaksi Terakhir</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Keterangan</th>
+                                <th>Jenis</th>
+                                <th>Jumlah</th>
+                                <th>Kategori</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentTransactions">
+                            <!-- Data transaksi akan dimuat di sini -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Data Santri Page -->
+            <div class="page" id="santri">
+                <h2 class="section-title">
+                    Data Santri
+                    <button class="btn btn-success" id="addSantriBtn">
+                        <i class="fas fa-plus"></i> Tambah Santri
+                    </button>
+                </h2>
+                
+                <!-- Form Tambah Santri -->
+                <div id="santriForm" class="form-row" style="display: none;">
+                    <div class="form-field">
+                        <label for="santriName">Nama Santri *</label>
+                        <input type="text" id="santriName" class="form-control" placeholder="Nama lengkap santri" required>
+                        <small class="text-muted" style="display: block; margin-top: 5px; color: #666;">Wajib diisi</small>
+                    </div>
+                    <div class="form-field">
+                        <label for="santriNIS">NIS *</label>
+                        <input type="text" id="santriNIS" class="form-control" placeholder="Nomor Induk Santri" required>
+                        <small class="text-muted" style="display: block; margin-top: 5px; color: #666;">Wajib diisi</small>
+                    </div>
+                    <div class="form-field">
+                        <label for="santriKelas">Kelas</label>
+                        <input type="text" id="santriKelas" class="form-control" value="5C" readonly>
+                    </div>
+                    <div class="form-field">
+                        <label for="santriAlamat">Alamat</label>
+                        <input type="text" id="santriAlamat" class="form-control" placeholder="Alamat santri">
+                    </div>
+                    <div class="form-field">
+                        <label for="santriTelp">Telepon Orang Tua</label>
+                        <input type="text" id="santriTelp" class="form-control" placeholder="Nomor telepon orang tua">
+                    </div>
+                    <div class="form-field" style="align-self: flex-end; display: flex; gap: 10px;">
+                        <button class="btn btn-primary" id="saveSantriBtn">
+                            <i class="fas fa-save"></i> Simpan
+                        </button>
+                        <button class="btn btn-danger" id="cancelSantriBtn">
+                            <i class="fas fa-times"></i> Batal
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Pencarian Santri -->
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchSantri" placeholder="Cari nama santri atau NIS...">
+                    </div>
+                </div>
+                
+                <!-- Tabel Data Santri -->
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Santri</th>
+                                <th>NIS</th>
+                                <th>Kelas</th>
+                                <th>Status Setoran</th>
+                                <th>Minggu Lunas</th>
+                                <th>Total Setoran</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="santriTable">
+                            <!-- Data santri akan dimuat di sini -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Info Jumlah Santri -->
+                <div style="margin-top: 15px; padding: 10px; background: rgba(255, 255, 255, 0.7); border-radius: 10px;">
+                    <p style="margin: 0; font-size: 0.9rem;">
+                        <strong>Total Santri:</strong> <span id="totalSantriInfo">0</span> orang | 
+                        <strong>Lunas:</strong> <span id="lunasInfo">0</span> | 
+                        <strong>Sebagian:</strong> <span id="sebagianInfo">0</span> | 
+                        <strong>Belum:</strong> <span id="belumInfo">0</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Data Keuangan Page -->
+            <div class="page" id="keuangan">
+                <h2 class="section-title">
+                    Data Keuangan
+                    <div>
+                        <button class="btn btn-success" id="addIncomeBtn">
+                            <i class="fas fa-plus"></i> Pemasukan Manual
+                        </button>
+                        <button class="btn btn-danger" id="addExpenseBtn">
+                            <i class="fas fa-minus"></i> Pengeluaran
+                        </button>
+                    </div>
+                </h2>
+                
+                <div id="transactionForm" class="form-row" style="display: none;">
+                    <div class="form-field">
+                        <label for="transDate">Tanggal</label>
+                        <input type="date" id="transDate" class="form-control">
+                    </div>
+                    <div class="form-field">
+                        <label for="transType">Jenis Transaksi</label>
+                        <select id="transType" class="form-control">
+                            <option value="pemasukan">Pemasukan</option>
+                            <option value="pengeluaran">Pengeluaran</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="transAmount">Jumlah (Rp)</label>
+                        <input type="number" id="transAmount" class="form-control" placeholder="0">
+                    </div>
+                    <div class="form-field">
+                        <label for="transDesc">Keterangan</label>
+                        <input type="text" id="transDesc" class="form-control" placeholder="Keterangan transaksi">
+                    </div>
+                    <div class="form-field">
+                        <label for="transKategori">Kategori</label>
+                        <select id="transKategori" class="form-control">
+                            <option value="manual">Manual</option>
+                            <option value="setoran">Setoran Santri</option>
+                            <option value="iuran">Iuran Lainnya</option>
+                            <option value="sumbangan">Sumbangan</option>
+                            <option value="kegiatan">Kegiatan</option>
+                        </select>
+                    </div>
+                    <div class="form-field" style="align-self: flex-end;">
+                        <button class="btn btn-primary" id="saveTransBtn">Simpan</button>
+                        <button class="btn btn-danger" id="cancelTransBtn">Batal</button>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button class="btn btn-info" id="filterAll">
+                            <i class="fas fa-list"></i> Semua
+                        </button>
+                        <button class="btn btn-success" id="filterSetoran">
+                            <i class="fas fa-hand-holding-usd"></i> Setoran Santri
+                        </button>
+                        <button class="btn btn-secondary" id="filterManual">
+                            <i class="fas fa-edit"></i> Manual
+                        </button>
+                        <button class="btn btn-danger" id="filterPengeluaran">
+                            <i class="fas fa-minus-circle"></i> Pengeluaran
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Keterangan</th>
+                                <th>Jenis</th>
+                                <th>Kategori</th>
+                                <th>Jumlah</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="financeTable">
+                            <!-- Data keuangan akan dimuat di sini -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Laporan Page -->
+            <div class="page" id="laporan">
+                <h2 class="section-title">Laporan Keuangan</h2>
+                
+                <div class="report-tabs">
+                    <div class="report-tab active" data-tab="bulanan">Laporan Bulanan</div>
+                    <div class="report-tab" data-tab="harian">Laporan Harian</div>
+                    <div class="report-tab" data-tab="rentang">Laporan Rentang Tanggal</div>
+                    <div class="report-tab" data-tab="setoran">Laporan Setoran</div>
+                </div>
+                
+                <!-- Tab 1: Laporan Bulanan -->
+                <div class="report-tab-content active" id="tabBulanan">
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="reportMonth">Bulan</label>
+                            <select id="reportMonth" class="form-control">
+                                <option value="1">Januari</option>
+                                <option value="2">Februari</option>
+                                <option value="3">Maret</option>
+                                <option value="4">April</option>
+                                <option value="5">Mei</option>
+                                <option value="6">Juni</option>
+                                <option value="7">Juli</option>
+                                <option value="8">Agustus</option>
+                                <option value="9">September</option>
+                                <option value="10">Oktober</option>
+                                <option value="11">November</option>
+                                <option value="12">Desember</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="reportYear">Tahun</label>
+                            <input type="number" id="reportYear" class="form-control" value="2023" min="2020" max="2030">
+                        </div>
+                        <div class="form-field" style="align-self: flex-end;">
+                            <button class="btn btn-primary" id="generateMonthlyReportBtn">
+                                <i class="fas fa-chart-bar"></i> Generate Laporan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 2: Laporan Harian -->
+                <div class="report-tab-content" id="tabHarian">
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="reportDay">Tanggal</label>
+                            <input type="date" id="reportDay" class="form-control">
+                        </div>
+                        <div class="form-field" style="align-self: flex-end;">
+                            <button class="btn btn-primary" id="generateDailyReportBtn">
+                                <i class="fas fa-calendar-day"></i> Generate Laporan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 3: Laporan Rentang Tanggal -->
+                <div class="report-tab-content" id="tabRentang">
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="reportStartDate">Tanggal Mulai</label>
+                            <input type="date" id="reportStartDate" class="form-control">
+                        </div>
+                        <div class="form-field">
+                            <label for="reportEndDate">Tanggal Selesai</label>
+                            <input type="date" id="reportEndDate" class="form-control">
+                        </div>
+                        <div class="form-field" style="align-self: flex-end;">
+                            <button class="btn btn-primary" id="generateRangeReportBtn">
+                                <i class="fas fa-calendar-alt"></i> Generate Laporan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 4: Laporan Setoran -->
+                <div class="report-tab-content" id="tabSetoran">
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="setoranMonth">Bulan</label>
+                            <select id="setoranMonth" class="form-control">
+                                <option value="1">Januari</option>
+                                <option value="2">Februari</option>
+                                <option value="3">Maret</option>
+                                <option value="4">April</option>
+                                <option value="5">Mei</option>
+                                <option value="6">Juni</option>
+                                <option value="7">Juli</option>
+                                <option value="8">Agustus</option>
+                                <option value="9">September</option>
+                                <option value="10">Oktober</option>
+                                <option value="11">November</option>
+                                <option value="12">Desember</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="setoranYear">Tahun</label>
+                            <input type="number" id="setoranYear" class="form-control" value="2023" min="2020" max="2030">
+                        </div>
+                        <div class="form-field" style="align-self: flex-end;">
+                            <button class="btn btn-primary" id="generateSetoranReportBtn">
+                                <i class="fas fa-users"></i> Generate Laporan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ringkasan Laporan -->
+                <div id="reportSummary" style="display: none;">
+                    <div class="summary-cards">
+                        <div class="summary-card summary-income">
+                            <h3>TOTAL PEMASUKAN</h3>
+                            <div class="value" id="summaryIncome">Rp 0</div>
+                            <div class="subtitle" id="summaryIncomePeriod">Periode: -</div>
+                        </div>
+                        <div class="summary-card summary-expense">
+                            <h3>TOTAL PENGELUARAN</h3>
+                            <div class="value" id="summaryExpense">Rp 0</div>
+                            <div class="subtitle" id="summaryExpensePeriod">Periode: -</div>
+                        </div>
+                        <div class="summary-card summary-balance">
+                            <h3>SALDO BERSIH</h3>
+                            <div class="value" id="summaryBalance">Rp 0</div>
+                            <div class="subtitle" id="summaryBalancePeriod">Periode: -</div>
+                        </div>
+                        <div class="summary-card summary-santri">
+                            <h3>JUMLAH TRANSAKSI</h3>
+                            <div class="value" id="summaryTransactions">0</div>
+                            <div class="subtitle" id="summaryTransactionsPeriod">Transaksi</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin: 20px 0; text-align: center;">
+                        <div style="display: inline-flex; gap: 10px; flex-wrap: wrap;">
+                            <button class="btn btn-success" id="printReportBtn">
+                                <i class="fas fa-print"></i> Cetak Laporan
+                            </button>
+                            <button class="btn btn-info" id="exportExcelBtn">
+                                <i class="fas fa-file-excel"></i> Export Excel
+                            </button>
+                            <button class="btn btn-secondary" id="exportPDFBtn">
+                                <i class="fas fa-file-pdf"></i> Export PDF
+                            </button>
+                            <button class="btn btn-warning" id="shareReportBtn">
+                                <i class="fas fa-share-alt"></i> Bagikan
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Detail Transaksi -->
+                    <div id="reportDetail" style="display: none;">
+                        <h3 class="section-title">Detail Transaksi</h3>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Tanggal</th>
+                                        <th>Keterangan</th>
+                                        <th>Kategori</th>
+                                        <th>Pemasukan</th>
+                                        <th>Pengeluaran</th>
+                                        <th>Saldo</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportTable">
+                                    <!-- Data laporan akan dimuat di sini -->
+                                </tbody>
+                                <tfoot>
+                                    <tr style="background: rgba(44, 62, 80, 0.1); font-weight: bold;">
+                                        <td colspan="3">TOTAL</td>
+                                        <td id="reportTotalIncome">Rp 0</td>
+                                        <td id="reportTotalExpense">Rp 0</td>
+                                        <td id="reportTotalBalance">Rp 0</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Grafik Laporan -->
+                    <div id="reportChart" style="margin-top: 30px; display: none;">
+                        <h3 class="section-title">Grafik Laporan</h3>
+                        <div style="background: white; padding: 20px; border-radius: 10px; min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                            <canvas id="financeChart" width="400" height="250"></canvas>
+                            <div style="margin-top: 20px; text-align: center; color: #777;">
+                                <p id="chartInfo">Grafik pemasukan vs pengeluaran</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Laporan Setoran Santri -->
+                    <div id="setoranReport" style="margin-top: 30px; display: none;">
+                        <h3 class="section-title">Laporan Setoran Santri</h3>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nama Santri</th>
+                                        <th>Minggu 1</th>
+                                        <th>Minggu 2</th>
+                                        <th>Minggu 3</th>
+                                        <th>Minggu 4</th>
+                                        <th>Total Setoran</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="setoranReportTable">
+                                    <!-- Data setoran akan dimuat di sini -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pengaturan Page -->
+            <div class="page" id="pengaturan">
+                <h2 class="section-title">Pengaturan Aplikasi</h2>
+                
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="settingClassName">Nama Kelas</label>
+                        <input type="text" id="settingClassName" class="form-control" value="KAS KELAS 5C DAYAH FMA">
+                    </div>
+                    <div class="form-field">
+                        <label for="settingIuran">Iuran Kas per Minggu (Rp)</label>
+                        <input type="number" id="settingIuran" class="form-control" value="25000">
+                    </div>
+                    <div class="form-field">
+                        <label for="settingCurrency">Mata Uang</label>
+                        <select id="settingCurrency" class="form-control">
+                            <option value="IDR">Rupiah (IDR)</option>
+                            <option value="USD">Dollar (USD)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="settingAdminName">Nama Admin</label>
+                        <input type="text" id="settingAdminName" class="form-control" value="Muliyadi">
+                    </div>
+                    <div class="form-field">
+                        <label for="settingAdminEmail">Email Admin</label>
+                        <input type="email" id="settingAdminEmail" class="form-control" value="muliyadi1503@email.com">
+                    </div>
+                    <div class="form-field" style="align-self: flex-end;">
+                        <button class="btn btn-primary" id="saveSettingsBtn">
+                            <i class="fas fa-save"></i> Simpan Pengaturan
+                        </button>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; background: rgba(255, 255, 255, 0.7); padding: 20px; border-radius: 10px;">
+                    <h3 style="margin-bottom: 15px; color: var(--primary);">Ekspor/Impor Data</h3>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <button class="btn btn-success" id="exportDataBtn">
+                            <i class="fas fa-file-export"></i> Ekspor Data ke JSON
+                        </button>
+                        <button class="btn btn-warning" id="importDataBtn">
+                            <i class="fas fa-file-import"></i> Impor Data dari JSON
+                        </button>
+                        <button class="btn btn-danger" id="backupDataBtn">
+                            <i class="fas fa-database"></i> Backup Data
+                        </button>
+                        <button class="btn btn-info" id="resetDataBtn">
+                            <i class="fas fa-redo"></i> Reset Data
+                        </button>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; background: rgba(255, 255, 255, 0.7); padding: 20px; border-radius: 10px;">
+                    <h3 style="margin-bottom: 15px; color: var(--primary);">Informasi Aplikasi</h3>
+                    <p><strong>Versi:</strong> 2.2.0 (Fitur Tambah Santri Lengkap)</p>
+                    <p><strong>Dibuat untuk:</strong> Kelas 5C Dayah FMA</p>
+                    <p><strong>Pengembang:</strong> Tim IT Kelas 5C</p>
+                    <p><strong>Terakhir diperbarui:</strong> 15 Desember2025</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            &copy; 2025 Aplikasi Buku Kas Kelas 5C Dayah FMA - Dibuat dengan <i class="fas fa-heart" style="color: var(--danger);"></i> untuk kemajuan pendidikan
+        </div>
+    </div>
+
+    <!-- Modal Setoran -->
+    <div class="modal" id="setoranModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalSantriName">Setoran Santri</h3>
+                <button class="close-modal" id="closeSetoranModal">&times;</button>
+            </div>
+            <div>
+                <p>Pilih minggu yang sudah dibayar:</p>
+                <div class="weeks-grid" id="weeksGrid">
+                    <!-- Minggu-minggu akan dimuat di sini -->
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="setoranAmount">Jumlah Setoran (Rp)</label>
+                        <input type="number" id="setoranAmount" class="form-control" value="25000">
+                    </div>
+                    <div class="form-field">
+                        <label for="setoranDate">Tanggal Setoran</label>
+                        <input type="date" id="setoranDate" class="form-control">
+                    </div>
+                </div>
+                
+                <div class="setoran-history" id="setoranHistory">
+                    <!-- Riwayat setoran akan dimuat di sini -->
+                </div>
+                
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="btn btn-primary" id="saveSetoranBtn">Simpan Setoran</button>
+                    <button class="btn btn-danger" id="cancelSetoranBtn">Batal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Data aplikasi
+        let santriData = [];
+        let financeData = [
+            {id: 1, date: new Date().toISOString().split('T')[0], description: "Saldo Awal Kas", type: "pemasukan", amount: 0, kategori: "manual"}
+        ];
+
+        // Variabel global
+        let currentSantriId = null;
+        let iuranPerminggu = 25000;
+        let currentFilter = 'all';
+        let nextTransId = 2;
+        let financeChart = null;
+        let currentReportType = 'bulanan';
+        let currentReportPeriod = '';
+        let isEditMode = false;
+        let currentEditSantriId = null;
+
+        // Fungsi untuk menampilkan waktu realtime
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            const formattedDate = now.toLocaleDateString('id-ID', options);
+            document.getElementById('datetime').textContent = formattedDate;
+        }
+
+        // Fungsi untuk menampilkan notifikasi
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'danger' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Hapus notifikasi setelah 5 detik
+            setTimeout(() => {
+                notification.style.animation = 'slideIn 0.3s ease-out reverse';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 5000);
+        }
+
+        // Inisialisasi aplikasi setelah login
+        function initializeApp() {
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+            
+            // Load data dari localStorage jika ada
+            loadFromLocalStorage();
+            
+            // Set tanggal default untuk laporan
+            const today = new Date();
+            document.getElementById('reportDay').valueAsDate = today;
+            document.getElementById('reportStartDate').valueAsDate = new Date(today.getFullYear(), today.getMonth(), 1);
+            document.getElementById('reportEndDate').valueAsDate = today;
+            
+            loadSantriData();
+            loadFinanceData();
+            updateDashboardStats();
+            
+            // Tampilkan halaman dashboard sebagai default
+            showPage('dashboard');
+        }
+
+        // Load data dari localStorage
+        function loadFromLocalStorage() {
+            const savedSantriData = localStorage.getItem('santriData');
+            const savedFinanceData = localStorage.getItem('financeData');
+            const savedSettings = localStorage.getItem('appSettings');
+            
+            if (savedSantriData) {
+                santriData = JSON.parse(savedSantriData);
+            }
+            
+            if (savedFinanceData) {
+                financeData = JSON.parse(savedFinanceData);
+                // Hitung nextTransId dari data yang ada
+                if (financeData.length > 0) {
+                    nextTransId = Math.max(...financeData.map(t => t.id)) + 1;
+                }
+            }
+            
+            if (savedSettings) {
+                const settings = JSON.parse(savedSettings);
+                iuranPerminggu = settings.iuranPerminggu || 25000;
+                document.getElementById('settingIuran').value = iuranPerminggu;
+                document.getElementById('settingClassName').value = settings.className || "KAS KELAS 5C DAYAH FMA";
+                document.getElementById('settingAdminName').value = settings.adminName || "Muliyadi";
+                document.getElementById('settingAdminEmail').value = settings.adminEmail || "muliyadi1503@email.com";
+                
+                // Update header
+                document.querySelector('.header-info h1').textContent = settings.className || "KAS KELAS 5C DAYAH FMA";
+                document.querySelector('.user-info span').textContent = settings.adminName || "Muliyadi";
+            }
+        }
+
+        // Save data ke localStorage
+        function saveToLocalStorage() {
+            localStorage.setItem('santriData', JSON.stringify(santriData));
+            localStorage.setItem('financeData', JSON.stringify(financeData));
+            
+            const settings = {
+                iuranPerminggu: iuranPerminggu,
+                className: document.getElementById('settingClassName').value,
+                adminName: document.getElementById('settingAdminName').value,
+                adminEmail: document.getElementById('settingAdminEmail').value
+            };
+            localStorage.setItem('appSettings', JSON.stringify(settings));
+        }
+
+        // Fungsi untuk menghitung status setoran
+        function calculateSetoranStatus(setoran) {
+            const weeks = Object.values(setoran);
+            const paidWeeks = weeks.filter(week => week === true).length;
+            const totalWeeks = weeks.length;
+            
+            if (paidWeeks === 0) return {status: "belum", text: "Belum Lunas", class: "status-belum"};
+            if (paidWeeks === totalWeeks) return {status: "lunas", text: "Lunas", class: "status-lunas"};
+            return {status: "sebagian", text: "Sebagian", class: "status-sebagian"};
+        }
+
+        // Fungsi untuk memuat data santri ke tabel
+        function loadSantriData(searchQuery = '') {
+            const tableBody = document.getElementById('santriTable');
+            tableBody.innerHTML = '';
+            
+            let lunasCount = 0;
+            let sebagianCount = 0;
+            let belumCount = 0;
+            let totalSetoran = 0;
+            
+            // Filter data jika ada pencarian
+            let filteredSantri = santriData;
+            if (searchQuery) {
+                const query = searchQuery.toLowerCase();
+                filteredSantri = santriData.filter(santri => 
+                    santri.name.toLowerCase().includes(query) || 
+                    santri.nis.toLowerCase().includes(query)
+                );
+            }
+            
+            filteredSantri.forEach((santri, index) => {
+                const status = calculateSetoranStatus(santri.setoran);
+                const paidWeeks = Object.values(santri.setoran).filter(week => week === true).length;
+                const totalSetoranSantri = paidWeeks * iuranPerminggu;
+                totalSetoran += totalSetoranSantri;
+                
+                // Hitung statistik
+                if (status.status === "lunas") lunasCount++;
+                else if (status.status === "sebagian") sebagianCount++;
+                else belumCount++;
+                
+                const weekStatus = [];
+                for (let i = 1; i <= 4; i++) {
+                    const weekKey = `week${i}`;
+                    weekStatus.push(santri.setoran[weekKey] ? "✓" : "✗");
+                }
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${santri.name}</td>
+                    <td>${santri.nis}</td>
+                    <td>${santri.kelas}</td>
+                    <td><span class="status-badge ${status.class}">${status.text}</span></td>
+                    <td>${weekStatus.join(" | ")}</td>
+                    <td>Rp ${totalSetoranSantri.toLocaleString('id-ID')}</td>
+                    <td class="actions">
+                        <button class="action-btn btn-info" onclick="openSetoranModal(${santri.id})" title="Kelola Setoran">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </button>
+                        <button class="action-btn btn-secondary" onclick="editSantri(${santri.id})" title="Edit Santri">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn btn-danger" onclick="deleteSantri(${santri.id})" title="Hapus Santri">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+            
+            // Update jumlah santri di dashboard
+            document.getElementById('totalSantri').textContent = santriData.length;
+            document.getElementById('lunasCount').textContent = lunasCount;
+            document.getElementById('sebagianCount').textContent = sebagianCount;
+            document.getElementById('belumCount').textContent = belumCount;
+            
+            // Update total setoran di dashboard
+            document.getElementById('totalSetoran').textContent = `Rp ${totalSetoran.toLocaleString('id-ID')}`;
+            
+            // Update info santri
+            document.getElementById('totalSantriInfo').textContent = santriData.length;
+            document.getElementById('lunasInfo').textContent = lunasCount;
+            document.getElementById('sebagianInfo').textContent = sebagianCount;
+            document.getElementById('belumInfo').textContent = belumCount;
+            
+            // Simpan ke localStorage
+            saveToLocalStorage();
+        }
+
+        // Fungsi untuk menampilkan form tambah santri
+        function showAddSantriForm() {
+            document.getElementById('santriForm').style.display = 'flex';
+            document.getElementById('santriName').value = '';
+            document.getElementById('santriNIS').value = '';
+            document.getElementById('santriKelas').value = '5C';
+            document.getElementById('santriAlamat').value = '';
+            document.getElementById('santriTelp').value = '';
+            
+            isEditMode = false;
+            currentEditSantriId = null;
+            
+            // Scroll ke form
+            document.getElementById('santriForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Fungsi untuk menyembunyikan form santri
+        function hideSantriForm() {
+            document.getElementById('santriForm').style.display = 'none';
+            isEditMode = false;
+            currentEditSantriId = null;
+        }
+
+        // Fungsi untuk menyimpan santri (tambah atau edit)
+        function saveSantri() {
+            const name = document.getElementById('santriName').value.trim();
+            const nis = document.getElementById('santriNIS').value.trim();
+            const kelas = document.getElementById('santriKelas').value;
+            const alamat = document.getElementById('santriAlamat').value.trim();
+            const telp = document.getElementById('santriTelp').value.trim();
+            
+            // Validasi input
+            if (!name || !nis) {
+                showNotification('Nama dan NIS wajib diisi!', 'danger');
+                return;
+            }
+            
+            // Cek duplikasi NIS (kecuali edit mode)
+            const existingSantri = santriData.find(s => s.nis === nis && s.id !== currentEditSantriId);
+            if (existingSantri) {
+                showNotification('NIS sudah terdaftar untuk santri lain!', 'danger');
+                return;
+            }
+            
+            if (isEditMode && currentEditSantriId) {
+                // Edit mode - update santri yang ada
+                const santriIndex = santriData.findIndex(s => s.id === currentEditSantriId);
+                if (santriIndex !== -1) {
+                    santriData[santriIndex] = {
+                        ...santriData[santriIndex],
+                        name: name,
+                        nis: nis,
+                        kelas: kelas,
+                        alamat: alamat || santriData[santriIndex].alamat,
+                        telp: telp || santriData[santriIndex].telp
+                    };
+                    showNotification('Data santri berhasil diperbarui!', 'success');
+                }
+            } else {
+                // Add mode - tambah santri baru
+                const newId = santriData.length > 0 ? Math.max(...santriData.map(s => s.id)) + 1 : 1;
+                santriData.push({
+                    id: newId,
+                    name: name,
+                    nis: nis,
+                    kelas: kelas,
+                    alamat: alamat,
+                    telp: telp,
+                    setoran: {week1: false, week2: false, week3: false, week4: false},
+                    setoranHistory: []
+                });
+                showNotification('Santri baru berhasil ditambahkan!', 'success');
+            }
+            
+            // Reload data
+            loadSantriData();
+            
+            // Sembunyikan form
+            hideSantriForm();
+            
+            // Simpan ke localStorage
+            saveToLocalStorage();
+        }
+
+        // Fungsi untuk mengedit santri
+        function editSantri(id) {
+            const santri = santriData.find(s => s.id === id);
+            if (santri) {
+                document.getElementById('santriForm').style.display = 'flex';
+                document.getElementById('santriName').value = santri.name;
+                document.getElementById('santriNIS').value = santri.nis;
+                document.getElementById('santriKelas').value = santri.kelas;
+                document.getElementById('santriAlamat').value = santri.alamat || '';
+                document.getElementById('santriTelp').value = santri.telp || '';
+                
+                isEditMode = true;
+                currentEditSantriId = id;
+                
+                // Scroll ke form
+                document.getElementById('santriForm').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Fungsi untuk menghapus santri
+        function deleteSantri(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus data santri ini? Semua transaksi setoran terkait juga akan dihapus.')) {
+                // Hapus transaksi setoran terkait
+                financeData = financeData.filter(t => !(t.kategori === 'setoran' && t.santriId === id));
+                
+                // Hapus santri
+                santriData = santriData.filter(s => s.id !== id);
+                
+                loadSantriData();
+                loadFinanceData();
+                updateDashboardStats();
+                
+                showNotification('Data santri berhasil dihapus!', 'success');
+                
+                // Simpan ke localStorage
+                saveToLocalStorage();
+            }
+        }
+
+        // Fungsi untuk mencari santri
+        function searchSantri() {
+            const query = document.getElementById('searchSantri').value;
+            loadSantriData(query);
+        }
+
+        // ... (kode fungsi lainnya tetap sama seperti sebelumnya)
+        // [Kode fungsi lainnya seperti loadFinanceData, updateDashboardStats, dll]
+
+        // Fungsi untuk memuat data keuangan ke tabel
+        function loadFinanceData(filter = currentFilter) {
+            const tableBody = document.getElementById('financeTable');
+            tableBody.innerHTML = '';
+            
+            // Filter data berdasarkan kategori
+            let filteredData = financeData;
+            if (filter === 'setoran') {
+                filteredData = financeData.filter(trans => trans.kategori === 'setoran');
+            } else if (filter === 'manual') {
+                filteredData = financeData.filter(trans => trans.type === 'pemasukan' && trans.kategori !== 'setoran');
+            } else if (filter === 'pengeluaran') {
+                filteredData = financeData.filter(trans => trans.type === 'pengeluaran');
+            }
+            
+            // Urutkan berdasarkan tanggal terbaru
+            filteredData.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            filteredData.forEach((trans) => {
+                const row = document.createElement('tr');
+                const typeColor = trans.type === 'pemasukan' ? 'success' : 'danger';
+                const typeText = trans.type === 'pemasukan' ? 'Pemasukan' : 'Pengeluaran';
+                const formattedDate = new Date(trans.date).toLocaleDateString('id-ID');
+                
+                // Tentukan icon kategori
+                let kategoriIcon = 'fas fa-money-bill-wave';
+                let kategoriText = trans.kategori;
+                
+                if (trans.kategori === 'setoran') {
+                    kategoriIcon = 'fas fa-hand-holding-usd';
+                    kategoriText = 'Setoran Santri';
+                } else if (trans.kategori === 'iuran') {
+                    kategoriIcon = 'fas fa-users';
+                    kategoriText = 'Iuran';
+                } else if (trans.kategori === 'sumbangan') {
+                    kategoriIcon = 'fas fa-gift';
+                    kategoriText = 'Sumbangan';
+                } else if (trans.kategori === 'kegiatan') {
+                    kategoriIcon = trans.type === 'pengeluaran' ? 'fas fa-shopping-cart' : 'fas fa-chart-line';
+                    kategoriText = 'Kegiatan';
+                } else if (trans.kategori === 'manual') {
+                    kategoriIcon = 'fas fa-edit';
+                    kategoriText = 'Manual';
+                }
+                
+                row.innerHTML = `
+                    <td>${formattedDate}</td>
+                    <td>${trans.description} ${trans.kategori === 'setoran' ? '<span class="auto-badge">Auto</span>' : ''}</td>
+                    <td><span style="color: var(--${typeColor});">${typeText}</span></td>
+                    <td><i class="${kategoriIcon}"></i> ${kategoriText}</td>
+                    <td>Rp ${trans.amount.toLocaleString('id-ID')}</td>
+                    <td class="actions">
+                        ${trans.kategori !== 'setoran' ? `<button class="action-btn btn-danger" onclick="deleteTransaction(${trans.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>` : '<span style="color: #777; font-size: 0.8rem;">Otomatis</span>'}
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+            
+            updateDashboardStats();
+            saveToLocalStorage();
+        }
+
+        // Fungsi untuk update statistik dashboard
+        function updateDashboardStats() {
+            let totalIncome = 0;
+            let totalExpense = 0;
+            let totalSetoran = 0;
+            
+            financeData.forEach(trans => {
+                if (trans.type === 'pemasukan') {
+                    totalIncome += trans.amount;
+                    if (trans.kategori === 'setoran') {
+                        totalSetoran += trans.amount;
+                    }
+                } else {
+                    totalExpense += trans.amount;
+                }
+            });
+            
+            const balance = totalIncome - totalExpense;
+            
+            document.getElementById('totalIncome').textContent = `Rp ${totalIncome.toLocaleString('id-ID')}`;
+            document.getElementById('totalExpense').textContent = `Rp ${totalExpense.toLocaleString('id-ID')}`;
+            document.getElementById('currentBalance').textContent = `Rp ${balance.toLocaleString('id-ID')}`;
+            document.getElementById('totalSetoran').textContent = `Rp ${totalSetoran.toLocaleString('id-ID')}`;
+            
+            // Update transaksi terbaru
+            const recentTransactions = document.getElementById('recentTransactions');
+            recentTransactions.innerHTML = '';
+            
+            const sortedTransactions = [...financeData]
+                .sort((a, b) => new Date(b.date) - new Date(a.date))
+                .slice(0, 5);
+            
+            if (sortedTransactions.length === 0) {
+                recentTransactions.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 30px; color: #777;">
+                            <i class="fas fa-info-circle" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                            Belum ada transaksi
+                        </td>
+                    </tr>
+                `;
+            } else {
+                sortedTransactions.forEach(trans => {
+                    const row = document.createElement('tr');
+                    const typeColor = trans.type === 'pemasukan' ? 'success' : 'danger';
+                    const typeText = trans.type === 'pemasukan' ? 'Pemasukan' : 'Pengeluaran';
+                    const formattedDate = new Date(trans.date).toLocaleDateString('id-ID');
+                    
+                    // Tentukan kategori
+                    let kategoriText = trans.kategori;
+                    if (trans.kategori === 'setoran') kategoriText = 'Setoran';
+                    else if (trans.kategori === 'iuran') kategoriText = 'Iuran';
+                    else if (trans.kategori === 'sumbangan') kategoriText = 'Sumbangan';
+                    else if (trans.kategori === 'kegiatan') kategoriText = 'Kegiatan';
+                    else if (trans.kategori === 'manual') kategoriText = 'Manual';
+                    
+                    row.innerHTML = `
+                        <td>${formattedDate}</td>
+                        <td>${trans.description}</td>
+                        <td><span style="color: var(--${typeColor});">${typeText}</span></td>
+                        <td>Rp ${trans.amount.toLocaleString('id-ID')}</td>
+                        <td>${kategoriText}</td>
+                    `;
+                    recentTransactions.appendChild(row);
+                });
+            }
+        }
+
+        // Fungsi untuk menampilkan halaman tertentu
+        function showPage(pageId) {
+            // Sembunyikan semua halaman
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Tampilkan halaman yang dipilih
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update menu navigasi aktif
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-page') === pageId) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Reset tampilan laporan saat pindah halaman
+            if (pageId !== 'laporan') {
+                document.getElementById('reportSummary').style.display = 'none';
+                document.querySelector('#laporan .section-title').innerHTML = `
+                    <span>Laporan Keuangan</span>
+                `;
+            }
+            
+            // Sembunyikan form santri jika berpindah dari halaman santri
+            if (pageId !== 'santri') {
+                hideSantriForm();
+            }
+        }
+
+        // Event Listeners setelah DOM siap
+        document.addEventListener('DOMContentLoaded', function() {
+            // Login form handler
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                if (username === 'muliyadi1503' && password === 'kelas5c') {
+                    // Login sukses
+                    document.getElementById('loginPage').style.display = 'none';
+                    document.getElementById('appContainer').style.display = 'block';
+                    document.getElementById('loginError').style.display = 'none';
+                    
+                    // Inisialisasi aplikasi
+                    initializeApp();
+                } else {
+                    // Login gagal
+                    document.getElementById('loginError').style.display = 'block';
+                }
+            });
+            
+            // Logout button
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                document.getElementById('appContainer').style.display = 'none';
+                document.getElementById('loginPage').style.display = 'flex';
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+            });
+            
+            // Navigation menu
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                });
+            });
+            
+            // Tambah santri button - FIXED
+            document.getElementById('addSantriBtn').addEventListener('click', showAddSantriForm);
+            
+            // Simpan santri button - FIXED
+            document.getElementById('saveSantriBtn').addEventListener('click', saveSantri);
+            
+            // Batal tambah santri button - FIXED
+            document.getElementById('cancelSantriBtn').addEventListener('click', hideSantriForm);
+            
+            // Pencarian santri
+            document.getElementById('searchSantri').addEventListener('input', searchSantri);
+            
+            // ... (kode event listener lainnya tetap sama)
+            // [Kode event listener lainnya seperti generate laporan, filter, dll]
+            
+            // Tab laporan
+            document.querySelectorAll('.report-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    switchReportTab(tabName);
+                });
+            });
+            
+            // Generate laporan bulanan
+            document.getElementById('generateMonthlyReportBtn').addEventListener('click', generateMonthlyReport);
+            
+            // Generate laporan harian
+            document.getElementById('generateDailyReportBtn').addEventListener('click', generateDailyReport);
+            
+            // Generate laporan rentang tanggal
+            document.getElementById('generateRangeReportBtn').addEventListener('click', generateRangeReport);
+            
+            // Generate laporan setoran
+            document.getElementById('generateSetoranReportBtn').addEventListener('click', generateSetoranReport);
+            
+            // Cetak laporan
+            document.getElementById('printReportBtn').addEventListener('click', function() {
+                window.print();
+            });
+            
+            // Export Excel
+            document.getElementById('exportExcelBtn').addEventListener('click', function() {
+                showNotification('Fitur export Excel akan segera tersedia!', 'info');
+            });
+            
+            // Export PDF
+            document.getElementById('exportPDFBtn').addEventListener('click', function() {
+                showNotification('Fitur export PDF akan segera tersedia!', 'info');
+            });
+            
+            // Bagikan laporan
+            document.getElementById('shareReportBtn').addEventListener('click', function() {
+                showNotification('Fitur berbagi laporan akan segera tersedia!', 'info');
+            });
+            
+            // Tambah pemasukan manual button
+            document.getElementById('addIncomeBtn').addEventListener('click', function() {
+                document.getElementById('transactionForm').style.display = 'flex';
+                document.getElementById('transType').value = 'pemasukan';
+                document.getElementById('transDate').valueAsDate = new Date();
+                document.getElementById('transAmount').value = '';
+                document.getElementById('transDesc').value = '';
+                document.getElementById('transKategori').value = 'manual';
+            });
+            
+            // Tambah pengeluaran button
+            document.getElementById('addExpenseBtn').addEventListener('click', function() {
+                document.getElementById('transactionForm').style.display = 'flex';
+                document.getElementById('transType').value = 'pengeluaran';
+                document.getElementById('transDate').valueAsDate = new Date();
+                document.getElementById('transAmount').value = '';
+                document.getElementById('transDesc').value = '';
+                document.getElementById('transKategori').value = 'kegiatan';
+            });
+            
+            // Simpan transaksi manual button
+            document.getElementById('saveTransBtn').addEventListener('click', function() {
+                const date = document.getElementById('transDate').value;
+                const type = document.getElementById('transType').value;
+                const amount = parseInt(document.getElementById('transAmount').value) || 0;
+                const desc = document.getElementById('transDesc').value;
+                const kategori = document.getElementById('transKategori').value;
+                
+                if (date && amount && desc) {
+                    // Tambah transaksi baru
+                    const newId = nextTransId++;
+                    financeData.push({
+                        id: newId,
+                        date: date,
+                        description: desc,
+                        type: type,
+                        amount: amount,
+                        kategori: kategori
+                    });
+                    
+                    // Reload data
+                    loadFinanceData();
+                    
+                    // Sembunyikan form
+                    document.getElementById('transactionForm').style.display = 'none';
+                    
+                    // Tampilkan notifikasi
+                    showNotification('Transaksi berhasil disimpan!', 'success');
+                } else {
+                    showNotification('Harap lengkapi semua data!', 'danger');
+                }
+            });
+            
+            // Batal transaksi
+            document.getElementById('cancelTransBtn').addEventListener('click', function() {
+                document.getElementById('transactionForm').style.display = 'none';
+            });
+            
+            // Filter data keuangan
+            document.getElementById('filterAll').addEventListener('click', function() {
+                currentFilter = 'all';
+                loadFinanceData();
+            });
+            
+            document.getElementById('filterSetoran').addEventListener('click', function() {
+                currentFilter = 'setoran';
+                loadFinanceData();
+            });
+            
+            document.getElementById('filterManual').addEventListener('click', function() {
+                currentFilter = 'manual';
+                loadFinanceData();
+            });
+            
+            document.getElementById('filterPengeluaran').addEventListener('click', function() {
+                currentFilter = 'pengeluaran';
+                loadFinanceData();
+            });
+            
+            // Simpan pengaturan
+            document.getElementById('saveSettingsBtn').addEventListener('click', function() {
+                const className = document.getElementById('settingClassName').value;
+                const adminName = document.getElementById('settingAdminName').value;
+                const iuran = parseInt(document.getElementById('settingIuran').value) || 25000;
+                
+                // Update nama kelas di header
+                document.querySelector('.header-info h1').textContent = className;
+                
+                // Update nama admin di header
+                document.querySelector('.user-info span').textContent = adminName;
+                
+                // Update iuran perminggu
+                iuranPerminggu = iuran;
+                
+                // Simpan ke localStorage
+                saveToLocalStorage();
+                
+                // Update data santri
+                loadSantriData();
+                
+                showNotification('Pengaturan berhasil disimpan!', 'success');
+            });
+            
+            // Modal setoran
+            document.getElementById('closeSetoranModal').addEventListener('click', function() {
+                document.getElementById('setoranModal').style.display = 'none';
+                currentSantriId = null;
+            });
+            
+            document.getElementById('cancelSetoranBtn').addEventListener('click', function() {
+                document.getElementById('setoranModal').style.display = 'none';
+                currentSantriId = null;
+            });
+            
+            document.getElementById('saveSetoranBtn').addEventListener('click', saveSetoran);
+            
+            // Tutup modal saat klik di luar
+            window.addEventListener('click', function(event) {
+                const modal = document.getElementById('setoranModal');
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                    currentSantriId = null;
+                }
+            });
+            
+            // Ekspor data button
+            document.getElementById('exportDataBtn').addEventListener('click', function() {
+                // Buat data untuk ekspor
+                const exportData = {
+                    santri: santriData,
+                    keuangan: financeData,
+                    pengaturan: {
+                        iuranPerminggu: iuranPerminggu,
+                        nextTransId: nextTransId,
+                        tanggalEkspor: new Date().toISOString()
+                    }
+                };
+                
+                // Buat blob dan download
+                const dataStr = JSON.stringify(exportData, null, 2);
+                const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+                const exportFileDefaultName = `kas_kelas_5c_${new Date().toISOString().slice(0,10)}.json`;
+                
+                const linkElement = document.createElement('a');
+                linkElement.setAttribute('href', dataUri);
+                linkElement.setAttribute('download', exportFileDefaultName);
+                linkElement.click();
+                
+                showNotification('Data berhasil diekspor ke file JSON!', 'success');
+            });
+            
+            // Impor data button
+            document.getElementById('importDataBtn').addEventListener('click', function() {
+                // Buat input file
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = '.json';
+                
+                input.onchange = function(event) {
+                    const file = event.target.files[0];
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        try {
+                            const importedData = JSON.parse(e.target.result);
+                            
+                            // Validasi data
+                            if (importedData.santri && importedData.keuangan) {
+                                santriData = importedData.santri;
+                                financeData = importedData.keuangan;
+                                
+                                if (importedData.pengaturan) {
+                                    iuranPerminggu = importedData.pengaturan.iuranPerminggu || 25000;
+                                    nextTransId = importedData.pengaturan.nextTransId || 200;
+                                }
+                                
+                                // Reload data
+                                loadSantriData();
+                                loadFinanceData();
+                                updateDashboardStats();
+                                
+                                showNotification('Data berhasil diimpor!', 'success');
+                            } else {
+                                showNotification('Format file tidak valid!', 'danger');
+                            }
+                        } catch (error) {
+                            showNotification('Gagal membaca file JSON!', 'danger');
+                        }
+                    };
+                    
+                    reader.readAsText(file);
+                };
+                
+                input.click();
+            });
+            
+            // Backup data button
+            document.getElementById('backupDataBtn').addEventListener('click', function() {
+                // Simpan ke localStorage
+                saveToLocalStorage();
+                showNotification('Backup data berhasil dibuat! Data telah disimpan di penyimpanan lokal browser.', 'success');
+            });
+            
+            // Reset data button
+            document.getElementById('resetDataBtn').addEventListener('click', function() {
+                if (confirm('Apakah Anda yakin ingin mereset semua data? Tindakan ini tidak dapat dibatalkan.')) {
+                    // Reset ke data default
+                    santriData = [];
+                    financeData = [
+                        {id: 1, date: new Date().toISOString().split('T')[0], description: "Saldo awal", type: "pemasukan", amount: 0, kategori: "manual"}
+                    ];
+                    
+                    nextTransId = 2;
+                    
+                    // Reload data
+                    loadSantriData();
+                    loadFinanceData();
+                    updateDashboardStats();
+                    
+                    showNotification('Data berhasil direset ke kondisi awal!', 'success');
+                }
+            });
+        });
+
+        // Fungsi untuk menghapus transaksi
+        function deleteTransaction(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus transaksi ini?')) {
+                financeData = financeData.filter(t => t.id !== id);
+                loadFinanceData();
+                showNotification('Transaksi berhasil dihapus!', 'success');
+            }
+        }
+
+        // ... (kode fungsi lainnya tetap sama seperti sebelumnya)
+        // [Kode fungsi laporan, chart, setoran, dll]
+
+        // Fungsi untuk mengubah tab laporan
+        function switchReportTab(tabName) {
+            // Update tab aktif
+            document.querySelectorAll('.report-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.getAttribute('data-tab') === tabName) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // Update konten tab aktif
+            document.querySelectorAll('.report-tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            document.getElementById(`tab${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`).classList.add('active');
+            
+            // Sembunyikan laporan sebelumnya
+            document.getElementById('reportSummary').style.display = 'none';
+            document.getElementById('reportDetail').style.display = 'none';
+            document.getElementById('reportChart').style.display = 'none';
+            document.getElementById('setoranReport').style.display = 'none';
+            
+            currentReportType = tabName;
+        }
+
+        // Fungsi untuk generate laporan bulanan
+        function generateMonthlyReport() {
+            const month = parseInt(document.getElementById('reportMonth').value);
+            const year = parseInt(document.getElementById('reportYear').value);
+            
+            // Filter data berdasarkan bulan dan tahun
+            const filteredData = financeData.filter(trans => {
+                const transDate = new Date(trans.date);
+                return transDate.getMonth() + 1 === month && transDate.getFullYear() === year;
+            });
+            
+            // Set periode laporan
+            const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", 
+                               "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            currentReportPeriod = `${monthNames[month-1]} ${year}`;
+            
+            // Tampilkan laporan
+            displayReport(filteredData, `Laporan Bulan ${currentReportPeriod}`);
+            
+            // Update info chart
+            document.getElementById('chartInfo').textContent = `Grafik keuangan bulan ${currentReportPeriod}`;
+            
+            showNotification(`Laporan bulanan ${currentReportPeriod} berhasil digenerate!`, 'success');
+        }
+
+        // Fungsi untuk generate laporan harian
+        function generateDailyReport() {
+            const dateStr = document.getElementById('reportDay').value;
+            if (!dateStr) {
+                showNotification('Harap pilih tanggal terlebih dahulu!', 'warning');
+                return;
+            }
+            
+            const selectedDate = new Date(dateStr);
+            
+            // Filter data berdasarkan tanggal
+            const filteredData = financeData.filter(trans => {
+                const transDate = new Date(trans.date);
+                return transDate.toDateString() === selectedDate.toDateString();
+            });
+            
+            // Set periode laporan
+            const formattedDate = selectedDate.toLocaleDateString('id-ID', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            currentReportPeriod = formattedDate;
+            
+            // Tampilkan laporan
+            displayReport(filteredData, `Laporan Harian ${formattedDate}`);
+            
+            // Update info chart
+            document.getElementById('chartInfo').textContent = `Grafik keuangan tanggal ${selectedDate.toLocaleDateString('id-ID')}`;
+            
+            showNotification(`Laporan harian ${selectedDate.toLocaleDateString('id-ID')} berhasil digenerate!`, 'success');
+        }
+
+        // Fungsi untuk generate laporan rentang tanggal
+        function generateRangeReport() {
+            const startDateStr = document.getElementById('reportStartDate').value;
+            const endDateStr = document.getElementById('reportEndDate').value;
+            
+            if (!startDateStr || !endDateStr) {
+                showNotification('Harap pilih rentang tanggal lengkap!', 'warning');
+                return;
+            }
+            
+            const startDate = new Date(startDateStr);
+            const endDate = new Date(endDateStr);
+            
+            if (startDate > endDate) {
+                showNotification('Tanggal mulai tidak boleh lebih besar dari tanggal selesai!', 'danger');
+                return;
+            }
+            
+            // Filter data berdasarkan rentang tanggal
+            const filteredData = financeData.filter(trans => {
+                const transDate = new Date(trans.date);
+                return transDate >= startDate && transDate <= endDate;
+            });
+            
+            // Set periode laporan
+            const formattedStart = startDate.toLocaleDateString('id-ID');
+            const formattedEnd = endDate.toLocaleDateString('id-ID');
+            currentReportPeriod = `${formattedStart} s/d ${formattedEnd}`;
+            
+            // Tampilkan laporan
+            displayReport(filteredData, `Laporan Rentang Tanggal ${currentReportPeriod}`);
+            
+            // Update info chart
+            document.getElementById('chartInfo').textContent = `Grafik keuangan periode ${currentReportPeriod}`;
+            
+            showNotification(`Laporan rentang tanggal ${currentReportPeriod} berhasil digenerate!`, 'success');
+        }
+
+        // Fungsi untuk generate laporan setoran
+        function generateSetoranReport() {
+            const month = parseInt(document.getElementById('setoranMonth').value);
+            const year = parseInt(document.getElementById('setoranYear').value);
+            
+            // Filter data setoran berdasarkan bulan dan tahun
+            const filteredData = financeData.filter(trans => {
+                if (trans.kategori !== 'setoran') return false;
+                const transDate = new Date(trans.date);
+                return transDate.getMonth() + 1 === month && transDate.getFullYear() === year;
+            });
+            
+            // Set periode laporan
+            const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", 
+                               "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            currentReportPeriod = `${monthNames[month-1]} ${year}`;
+            
+            // Tampilkan laporan setoran
+            displaySetoranReport(filteredData, month, year);
+            
+            showNotification(`Laporan setoran ${currentReportPeriod} berhasil digenerate!`, 'success');
+        }
+
+        // Fungsi untuk menampilkan laporan
+        function displayReport(filteredData, title) {
+            // Sort data berdasarkan tanggal
+            filteredData.sort((a, b) => new Date(a.date) - new Date(b.date));
+            
+            // Tampilkan ringkasan laporan
+            document.getElementById('reportSummary').style.display = 'block';
+            document.getElementById('reportDetail').style.display = 'block';
+            document.getElementById('reportChart').style.display = 'block';
+            
+            // Hitung total
+            let totalIncome = 0;
+            let totalExpense = 0;
+            let runningBalance = 0;
+            let dailyData = {};
+            
+            // Tampilkan data di tabel laporan
+            const tableBody = document.getElementById('reportTable');
+            tableBody.innerHTML = '';
+            
+            filteredData.forEach(trans => {
+                const row = document.createElement('tr');
+                const formattedDate = new Date(trans.date).toLocaleDateString('id-ID');
+                const income = trans.type === 'pemasukan' ? trans.amount : 0;
+                const expense = trans.type === 'pengeluaran' ? trans.amount : 0;
+                
+                totalIncome += income;
+                totalExpense += expense;
+                runningBalance += income - expense;
+                
+                // Kumpulkan data untuk chart (per tanggal)
+                if (!dailyData[formattedDate]) {
+                    dailyData[formattedDate] = { income: 0, expense: 0 };
+                }
+                dailyData[formattedDate].income += income;
+                dailyData[formattedDate].expense += expense;
+                
+                // Tentukan kategori
+                let kategoriText = trans.kategori;
+                if (trans.kategori === 'setoran') kategoriText = 'Setoran';
+                else if (trans.kategori === 'iuran') kategoriText = 'Iuran';
+                else if (trans.kategori === 'sumbangan') kategoriText = 'Sumbangan';
+                else if (trans.kategori === 'kegiatan') kategoriText = 'Kegiatan';
+                else if (trans.kategori === 'manual') kategoriText = 'Manual';
+                
+                row.innerHTML = `
+                    <td>${formattedDate}</td>
+                    <td>${trans.description}</td>
+                    <td>${kategoriText}</td>
+                    <td>${income > 0 ? 'Rp ' + income.toLocaleString('id-ID') : '-'}</td>
+                    <td>${expense > 0 ? 'Rp ' + expense.toLocaleString('id-ID') : '-'}</td>
+                    <td>Rp ${runningBalance.toLocaleString('id-ID')}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+            
+            // Update ringkasan
+            document.getElementById('summaryIncome').textContent = `Rp ${totalIncome.toLocaleString('id-ID')}`;
+            document.getElementById('summaryExpense').textContent = `Rp ${totalExpense.toLocaleString('id-ID')}`;
+            document.getElementById('summaryBalance').textContent = `Rp ${(totalIncome - totalExpense).toLocaleString('id-ID')}`;
+            document.getElementById('summaryTransactions').textContent = filteredData.length;
+            
+            // Update periode
+            document.getElementById('summaryIncomePeriod').textContent = `Periode: ${currentReportPeriod}`;
+            document.getElementById('summaryExpensePeriod').textContent = `Periode: ${currentReportPeriod}`;
+            document.getElementById('summaryBalancePeriod').textContent = `Periode: ${currentReportPeriod}`;
+            
+            // Update total
+            document.getElementById('reportTotalIncome').textContent = `Rp ${totalIncome.toLocaleString('id-ID')}`;
+            document.getElementById('reportTotalExpense').textContent = `Rp ${totalExpense.toLocaleString('id-ID')}`;
+            document.getElementById('reportTotalBalance').textContent = `Rp ${(totalIncome - totalExpense).toLocaleString('id-ID')}`;
+            
+            // Update judul halaman
+            document.querySelector('#laporan .section-title').innerHTML = `
+                <span>Laporan Keuangan - ${title}</span>
+                <div>
+                    <button class="btn btn-primary" onclick="regenerateReport()">
+                        <i class="fas fa-redo"></i> Generate Ulang
+                    </button>
+                </div>
+            `;
+            
+            // Buat chart
+            createFinanceChart(dailyData);
+        }
+
+        // Fungsi untuk menampilkan laporan setoran
+        function displaySetoranReport(filteredData, month, year) {
+            // Tampilkan ringkasan laporan
+            document.getElementById('reportSummary').style.display = 'block';
+            document.getElementById('setoranReport').style.display = 'block';
+            
+            // Hitung statistik setoran
+            const tableBody = document.getElementById('setoranReportTable');
+            tableBody.innerHTML = '';
+            
+            let totalSetoran = 0;
+            let santriSetoran = {};
+            
+            // Kelompokkan setoran per santri
+            filteredData.forEach(trans => {
+                if (!santriSetoran[trans.santriId]) {
+                    const santri = santriData.find(s => s.id === trans.santriId);
+                    santriSetoran[trans.santriId] = {
+                        name: santri ? santri.name : 'Tidak diketahui',
+                        weeks: {1: false, 2: false, 3: false, 4: false},
+                        total: 0
+                    };
+                }
+                
+                santriSetoran[trans.santriId].weeks[trans.week] = true;
+                santriSetoran[trans.santriId].total += trans.amount;
+                totalSetoran += trans.amount;
+            });
+            
+            // Tampilkan data setoran
+            Object.values(santriSetoran).forEach(data => {
+                const row = document.createElement('tr');
+                const weekStatus = [
+                    data.weeks[1] ? "✓" : "✗",
+                    data.weeks[2] ? "✓" : "✗",
+                    data.weeks[3] ? "✓" : "✗",
+                    data.weeks[4] ? "✓" : "✗"
+                ];
+                
+                // Hitung status
+                const paidWeeks = Object.values(data.weeks).filter(week => week).length;
+                let statusClass = "status-belum";
+                let statusText = "Belum Lunas";
+                
+                if (paidWeeks === 4) {
+                    statusClass = "status-lunas";
+                    statusText = "Lunas";
+                } else if (paidWeeks > 0) {
+                    statusClass = "status-sebagian";
+                    statusText = "Sebagian";
+                }
+                
+                row.innerHTML = `
+                    <td>${data.name}</td>
+                    <td>${weekStatus[0]}</td>
+                    <td>${weekStatus[1]}</td>
+                    <td>${weekStatus[2]}</td>
+                    <td>${weekStatus[3]}</td>
+                    <td>Rp ${data.total.toLocaleString('id-ID')}</td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                `;
+                tableBody.appendChild(row);
+            });
+            
+            // Update ringkasan
+            document.getElementById('summaryIncome').textContent = `Rp ${totalSetoran.toLocaleString('id-ID')}`;
+            document.getElementById('summaryExpense').textContent = 'Rp 0';
+            document.getElementById('summaryBalance').textContent = `Rp ${totalSetoran.toLocaleString('id-ID')}`;
+            document.getElementById('summaryTransactions').textContent = filteredData.length;
+            
+            // Update periode
+            document.getElementById('summaryIncomePeriod').textContent = `Periode: ${currentReportPeriod}`;
+            document.getElementById('summaryExpensePeriod').textContent = `Periode: ${currentReportPeriod}`;
+            document.getElementById('summaryBalancePeriod').textContent = `Periode: ${currentReportPeriod}`;
+            
+            // Update judul halaman
+            document.querySelector('#laporan .section-title').innerHTML = `
+                <span>Laporan Setoran Santri - ${currentReportPeriod}</span>
+                <div>
+                    <button class="btn btn-primary" onclick="regenerateReport()">
+                        <i class="fas fa-redo"></i> Generate Ulang
+                    </button>
+                </div>
+            `;
+            
+            // Sembunyikan chart untuk laporan setoran
+            document.getElementById('reportChart').style.display = 'none';
+            document.getElementById('reportDetail').style.display = 'none';
+        }
+
+        // Fungsi untuk regenerate laporan
+        function regenerateReport() {
+            switch (currentReportType) {
+                case 'bulanan':
+                    generateMonthlyReport();
+                    break;
+                case 'harian':
+                    generateDailyReport();
+                    break;
+                case 'rentang':
+                    generateRangeReport();
+                    break;
+                case 'setoran':
+                    generateSetoranReport();
+                    break;
+            }
+        }
+
+        // Fungsi untuk membuat chart keuangan
+        function createFinanceChart(dailyData) {
+            const ctx = document.getElementById('financeChart').getContext('2d');
+            
+            // Siapkan data untuk chart
+            const dates = Object.keys(dailyData);
+            const incomes = dates.map(date => dailyData[date].income);
+            const expenses = dates.map(date => dailyData[date].expense);
+            
+            if (financeChart) {
+                financeChart.destroy();
+            }
+            
+            financeChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: dates,
+                    datasets: [
+                        {
+                            label: 'Pemasukan',
+                            data: incomes,
+                            backgroundColor: 'rgba(46, 204, 113, 0.7)',
+                            borderColor: 'rgba(46, 204, 113, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Pengeluaran',
+                            data: expenses,
+                            backgroundColor: 'rgba(231, 76, 60, 0.7)',
+                            borderColor: 'rgba(231, 76, 60, 1)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return 'Rp ' + value.toLocaleString('id-ID');
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': Rp ' + context.raw.toLocaleString('id-ID');
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Fungsi untuk membuka modal setoran
+        function openSetoranModal(santriId) {
+            currentSantriId = santriId;
+            const santri = santriData.find(s => s.id === santriId);
+            
+            if (santri) {
+                document.getElementById('modalSantriName').textContent = `Setoran: ${santri.name}`;
+                
+                // Isi grid minggu
+                const weeksGrid = document.getElementById('weeksGrid');
+                weeksGrid.innerHTML = '';
+                
+                for (let i = 1; i <= 4; i++) {
+                    const weekKey = `week${i}`;
+                    const isChecked = santri.setoran[weekKey] || false;
+                    const today = new Date();
+                    const weekDate = new Date(today.getFullYear(), today.getMonth(), 1 + (i-1)*7);
+                    
+                    const weekDiv = document.createElement('div');
+                    weekDiv.className = `week-checkbox ${isChecked ? 'checked' : ''}`;
+                    weekDiv.innerHTML = `
+                        <div class="week-label">Minggu ${i}</div>
+                        <div class="week-date">${weekDate.toLocaleDateString('id-ID', {day: 'numeric', month: 'short'})}</div>
+                        <input type="checkbox" id="week${i}" ${isChecked ? 'checked' : ''}>
+                    `;
+                    
+                    weekDiv.addEventListener('click', function() {
+                        const checkbox = this.querySelector('input');
+                        checkbox.checked = !checkbox.checked;
+                        this.classList.toggle('checked');
+                    });
+                    
+                    weeksGrid.appendChild(weekDiv);
+                }
+                
+                // Set tanggal default
+                document.getElementById('setoranDate').valueAsDate = new Date();
+                document.getElementById('setoranAmount').value = iuranPerminggu;
+                
+                // Tampilkan riwayat setoran
+                loadSetoranHistory(santri);
+                
+                // Tampilkan modal
+                document.getElementById('setoranModal').style.display = 'flex';
+            }
+        }
+
+        // Fungsi untuk memuat riwayat setoran
+        function loadSetoranHistory(santri) {
+            const historyDiv = document.getElementById('setoranHistory');
+            
+            if (santri.setoranHistory && santri.setoranHistory.length > 0) {
+                let historyHTML = '<h4>Riwayat Setoran:</h4>';
+                santri.setoranHistory.forEach(item => {
+                    const formattedDate = new Date(item.date).toLocaleDateString('id-ID');
+                    historyHTML += `
+                        <div class="history-item">
+                            <span>Minggu ${item.week} - ${formattedDate}</span>
+                            <span>Rp ${item.amount.toLocaleString('id-ID')}</span>
+                        </div>
+                    `;
+                });
+                
+                // Hitung total
+                const total = santri.setoranHistory.reduce((sum, item) => sum + item.amount, 0);
+                historyHTML += `
+                    <div class="history-item" style="font-weight: bold; border-top: 2px solid #ddd; margin-top: 5px;">
+                        <span>Total Setoran</span>
+                        <span>Rp ${total.toLocaleString('id-ID')}</span>
+                    </div>
+                `;
+                
+                historyDiv.innerHTML = historyHTML;
+                historyDiv.style.display = 'block';
+            } else {
+                historyDiv.innerHTML = '<p>Belum ada riwayat setoran</p>';
+                historyDiv.style.display = 'block';
+            }
+        }
+
+        // Fungsi untuk menyimpan setoran dan membuat pemasukan otomatis
+        function saveSetoran() {
+            const santri = santriData.find(s => s.id === currentSantriId);
+            if (!santri) return;
+            
+            const amount = parseInt(document.getElementById('setoranAmount').value) || iuranPerminggu;
+            const date = document.getElementById('setoranDate').value;
+            
+            // Catat minggu yang sebelumnya belum dibayar
+            const previouslyUnpaidWeeks = [];
+            for (let i = 1; i <= 4; i++) {
+                const weekKey = `week${i}`;
+                if (!santri.setoran[weekKey]) {
+                    previouslyUnpaidWeeks.push(i);
+                }
+            }
+            
+            // Update status minggu
+            const newPayments = [];
+            for (let i = 1; i <= 4; i++) {
+                const checkbox = document.getElementById(`week${i}`);
+                if (checkbox) {
+                    const wasPaid = santri.setoran[`week${i}`];
+                    santri.setoran[`week${i}`] = checkbox.checked;
+                    
+                    // Jika sebelumnya belum dibayar dan sekarang dicentang
+                    if (!wasPaid && checkbox.checked) {
+                        newPayments.push(i);
+                    }
+                }
+            }
+            
+            // Tambahkan ke riwayat setoran untuk minggu yang baru dibayar
+            let newTransIds = [];
+            newPayments.forEach(week => {
+                // Cek apakah minggu ini sudah ada di riwayat
+                const existingEntry = santri.setoranHistory.find(item => item.week === week);
+                if (!existingEntry) {
+                    const transId = nextTransId++;
+                    santri.setoranHistory.push({
+                        date: date,
+                        amount: amount,
+                        week: week,
+                        transId: transId
+                    });
+                    
+                    // Tambahkan transaksi keuangan otomatis
+                    financeData.push({
+                        id: transId,
+                        date: date,
+                        description: `Setoran minggu ${week} - ${santri.name}`,
+                        type: "pemasukan",
+                        amount: amount,
+                        kategori: "setoran",
+                        santriId: santri.id,
+                        week: week
+                    });
+                    
+                    newTransIds.push(transId);
+                }
+            });
+            
+            // Update data
+            loadSantriData();
+            loadFinanceData();
+            updateDashboardStats();
+            
+            // Tutup modal
+            document.getElementById('setoranModal').style.display = 'none';
+            
+            // Tampilkan notifikasi
+            if (newPayments.length > 0) {
+                showNotification(`Setoran berhasil disimpan! ${newPayments.length} transaksi pemasukan otomatis ditambahkan.`, 'success');
+            } else {
+                showNotification('Status setoran diperbarui.', 'info');
+            }
+            
+            // Reset currentSantriId
+            currentSantriId = null;
+            
+            // Simpan ke localStorage
+            saveToLocalStorage();
+        }
+
+    </script>
+</body>
+</html>
